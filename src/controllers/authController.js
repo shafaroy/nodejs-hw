@@ -132,7 +132,7 @@ export const requestResetEmail = async (req, res) => {
       subject: 'Reset your password',
       html,
     });
-  }   } catch (error) {
+  } catch (error) {
     console.error('SMTP error:', {
       code: error.code,
       command: error.command,
