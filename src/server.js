@@ -22,8 +22,8 @@ app.use(cors());
 app.use(authRouter);
 app.use(notesRouter);
 app.use(userRouter);
-app.use(errors());
 app.use(notFoundHandler);
+app.use(errors());
 app.use(errorHandler);
 
 const startServer = async () => {
