@@ -1,4 +1,4 @@
-import dotenv from 'dotenv';
+import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
@@ -10,9 +10,7 @@ import { logger } from './middleware/logger.js';
 import { notFoundHandler } from './middleware/notFoundHandler.js';
 import authRouter from './routes/authRoutes.js';
 import notesRouter from './routes/notesRoutes.js';
-
-dotenv.config();
-
+import userRouter from './routes/userRoutes.js';
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -23,7 +21,7 @@ app.use(cors());
 
 app.use(authRouter);
 app.use(notesRouter);
-
+app.use(userRouter);
 app.use(errors());
 app.use(notFoundHandler);
 app.use(errorHandler);
